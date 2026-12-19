@@ -28,6 +28,20 @@ enum class ThemePreference(val code: String) {
     }
 }
 
+enum class AppThemePalette(val code: String) {
+    EMERALD_GOLD("emerald_gold"),
+    MAKKAH_NIGHT("makkah_night"),
+    ANDALUSIAN_SAPPHIRE("andalusian_sapphire"),
+    MADINAH_OLIVE("madinah_olive"),
+    DAMASCUS_ROSE("damascus_rose"),
+    DESERT_SAND("desert_sand");
+
+    companion object {
+        fun fromCode(code: String?): AppThemePalette =
+            entries.firstOrNull { it.code == code } ?: EMERALD_GOLD
+    }
+}
+
 enum class FontScalePreference(val code: String, val multiplier: Float) {
     SMALL("small", 0.88f),
     MEDIUM("medium", 1.0f),
@@ -46,6 +60,11 @@ enum class DhikrCategory(val id: String) {
     AFTER_PRAYER("after_prayer"),
     SLEEP("sleep"),
     WAKING_UP("waking_up"),
+    MOSQUE("mosque"),
+    ABLUTION("ablution"),
+    HOME_TRAVEL("home_travel"),
+    FOOD("food"),
+    DISTRESS("distress"),
     GENERAL("general"),
     FAVORITES("favorites"),
     CUSTOM("custom");
@@ -97,7 +116,8 @@ data class TasbihPhrase(
     val transliteration: String,
     val translationEn: String,
     val translationFr: String,
-    val defaultTarget: Int = 33
+    val defaultTarget: Int = 33,
+    val isCustom: Boolean = false
 )
 
 data class AchievementBadge(
@@ -129,12 +149,17 @@ data class UserSettingsDoc(
     val id: String = "main",
     val languageCode: String = "ar",
     val themeMode: String = "system",
+    val themePalette: String = "emerald_gold",
     val fontScale: String = "medium",
     val hapticEnabled: Boolean = true,
+    val soundEnabled: Boolean = true,
+    val keepScreenOn: Boolean = true,
+    val autoAdvanceReader: Boolean = true,
     val favoriteIds: List<String> = emptyList(),
     val tasbihTarget: Long = 33L,
     val tasbihPhraseId: String = "subhanallah",
     val tasbihCurrentCount: Long = 0L,
+    val tasbihRoundCount: Long = 0L,
     val tasbihTotalLifetime: Long = 0L
 )
 
@@ -146,6 +171,13 @@ data class CustomDhikrDoc(
     val category: String = "custom",
     val targetCount: Long = 1L,
     val favorited: Boolean = false
+)
+
+data class CustomTasbihPhraseDoc(
+    val id: String = "",
+    val arabic: String = "",
+    val note: String = "",
+    val defaultTarget: Int = 33
 )
 
 data class DailyLogDoc(

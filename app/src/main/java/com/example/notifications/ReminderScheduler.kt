@@ -27,6 +27,8 @@ object ReminderScheduler {
             putExtra(ReminderBroadcastReceiver.EXTRA_TITLE, reminder.title)
             putExtra(ReminderBroadcastReceiver.EXTRA_BODY, "أذكاري — ${reminder.title}")
             putExtra(ReminderBroadcastReceiver.EXTRA_ID, requestCode)
+            putExtra(ReminderBroadcastReceiver.EXTRA_CATEGORY_ID, reminder.categoryId)
+            putExtra(ReminderBroadcastReceiver.EXTRA_REPEAT_DAYS, reminder.repeatDays.toLongArray())
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context,

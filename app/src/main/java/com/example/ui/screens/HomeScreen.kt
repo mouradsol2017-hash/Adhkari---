@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,16 +24,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Healing
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Mosque
 import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.AlertDialog
@@ -64,12 +71,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.data.model.AppThemePalette
 import com.example.data.model.DhikrCategory
 import com.example.data.model.DhikrItem
 import com.example.data.model.ThemePreference
 import com.example.localization.AppStrings
 import com.example.ui.theme.AmiriFontFamily
 import com.example.ui.theme.StreakAmber
+import com.example.ui.theme.ThemePaletteSwatches
 import com.example.ui.viewmodel.AzkariUiState
 import java.util.Calendar
 
@@ -79,6 +88,7 @@ fun HomeScreen(
     strings: AppStrings,
     isDarkTheme: Boolean,
     onToggleDarkMode: (ThemePreference) -> Unit,
+    onThemePaletteChange: (AppThemePalette) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCategoryClick: (DhikrCategory) -> Unit,
     onToggleFavorite: (String) -> Unit,
@@ -86,6 +96,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     var showAddDialog by remember { mutableStateOf(false) }
+    var showPaletteDialog by remember { mutableStateOf(false) }
     val isMorning = remember { Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < 15 }
     val greeting = if (isMorning) strings.goodMorning else strings.goodEvening
 
@@ -98,7 +109,7 @@ fun HomeScreen(
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Header + Quick Dark Mode Toggle + Add Custom Dhikr
+        // Header + Quick Theme Palette + Dark Mode Toggle + Add Custom Dhikr
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -118,7 +129,19 @@ fun HomeScreen(
                     )
                 }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilledTonalIconButton(
+                        onClick = { showPaletteDialog = true },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("quick_theme_palette_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Palette,
+                            contentDescription = strings.colorThemeSection
+                        )
+                    }
+
                     FilledTonalIconButton(
                         onClick = {
                             val next = if (isDarkTheme) ThemePreference.LIGHT else ThemePreference.DARK
@@ -318,6 +341,11 @@ fun HomeScreen(
                 DhikrCategory.AFTER_PRAYER,
                 DhikrCategory.SLEEP,
                 DhikrCategory.WAKING_UP,
+                DhikrCategory.MOSQUE,
+                DhikrCategory.ABLUTION,
+                DhikrCategory.HOME_TRAVEL,
+                DhikrCategory.FOOD,
+                DhikrCategory.DISTRESS,
                 DhikrCategory.GENERAL,
                 DhikrCategory.FAVORITES,
                 DhikrCategory.CUSTOM
@@ -362,6 +390,101 @@ fun HomeScreen(
             }
         )
     }
+
+    if (showPaletteDialog) {
+        QuickThemePaletteDialog(
+            activePalette = uiState.themePalette,
+            isDarkTheme = isDarkTheme,
+            strings = strings,
+            onSelect = {
+                onThemePaletteChange(it)
+                showPaletteDialog = false
+            },
+            onDismiss = { showPaletteDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun QuickThemePaletteDialog(
+    activePalette: AppThemePalette,
+    isDarkTheme: Boolean,
+    strings: AppStrings,
+    onSelect: (AppThemePalette) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(strings.colorThemeSection) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ThemePaletteSwatches.forEach { swatch ->
+                    val isSelected = swatch.palette == activePalette
+                    val pColor = if (isDarkTheme) swatch.darkPrimary else swatch.lightPrimary
+                    val sColor = if (isDarkTheme) swatch.darkSecondary else swatch.lightSecondary
+                    val bgColor = if (isDarkTheme) swatch.darkBackground else swatch.lightBackground
+                    Surface(
+                        onClick = { onSelect(swatch.palette) },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
+                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                        border = if (isSelected) BorderStroke(1.5.dp, pColor) else null
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                            .clip(CircleShape)
+                                            .background(pColor)
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                            .clip(CircleShape)
+                                            .background(sColor)
+                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(20.dp)
+                                            .clip(CircleShape)
+                                            .background(bgColor)
+                                    )
+                                }
+                                Text(
+                                    text = strings.themeNames[swatch.palette] ?: swatch.palette.code,
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                            }
+                            if (isSelected) {
+                                Icon(
+                                    imageVector = Icons.Rounded.CheckCircle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(strings.cancel)
+            }
+        }
+    )
 }
 
 @Composable
@@ -568,6 +691,11 @@ private fun categoryIcon(category: DhikrCategory): ImageVector = when (category)
     DhikrCategory.AFTER_PRAYER -> Icons.Rounded.Mosque
     DhikrCategory.SLEEP -> Icons.Rounded.Bedtime
     DhikrCategory.WAKING_UP -> Icons.Rounded.WbTwilight
+    DhikrCategory.MOSQUE -> Icons.Rounded.Mosque
+    DhikrCategory.ABLUTION -> Icons.Rounded.WaterDrop
+    DhikrCategory.HOME_TRAVEL -> Icons.Rounded.Home
+    DhikrCategory.FOOD -> Icons.Rounded.Restaurant
+    DhikrCategory.DISTRESS -> Icons.Rounded.Healing
     DhikrCategory.GENERAL -> Icons.Rounded.AutoAwesome
     DhikrCategory.FAVORITES -> Icons.Rounded.Favorite
     DhikrCategory.CUSTOM -> Icons.Rounded.EditNote

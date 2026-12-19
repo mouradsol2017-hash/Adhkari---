@@ -8,12 +8,15 @@ import com.example.data.catalog.BuiltInAthkarCatalog
 import com.example.data.local.LocalAzkariRepository
 import com.example.data.model.AchievementBadge
 import com.example.data.model.AppLanguage
+import com.example.data.model.AppThemePalette
 import com.example.data.model.CustomDhikrDoc
+import com.example.data.model.CustomTasbihPhraseDoc
 import com.example.data.model.DailyLogDoc
 import com.example.data.model.DhikrCategory
 import com.example.data.model.DhikrItem
 import com.example.data.model.FontScalePreference
 import com.example.data.model.ReminderDoc
+import com.example.data.model.TasbihPhrase
 import com.example.data.model.ThemePreference
 import com.example.data.model.UserSettingsDoc
 import com.example.notifications.ReminderScheduler
@@ -24,8 +27,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import org.json.JSONArray
-import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -55,6 +56,7 @@ data class AzkariUiState(
     val settings: UserSettingsDoc = UserSettingsDoc(),
     val allAthkar: List<DhikrItem> = BuiltInAthkarCatalog.builtInAthkar,
     val customAthkar: List<CustomDhikrDoc> = emptyList(),
+    val allTasbihPhrases: List<TasbihPhrase> = BuiltInAthkarCatalog.tasbihPhrases,
     val dailyLogs: List<DailyLogDoc> = emptyList(),
     val reminders: List<ReminderDoc> = emptyList(),
     val todayCompletedIds: Set<String> = emptySet(),
@@ -65,6 +67,7 @@ data class AzkariUiState(
 ) {
     val language: AppLanguage get() = AppLanguage.fromCode(settings.languageCode)
     val themePreference: ThemePreference get() = ThemePreference.fromCode(settings.themeMode)
+    val themePalette: AppThemePalette get() = AppThemePalette.fromCode(settings.themePalette)
     val fontScale: FontScalePreference get() = FontScalePreference.fromCode(settings.fontScale)
     val favoriteIds: Set<String> get() = settings.favoriteIds.toSet()
 
@@ -101,6 +104,7 @@ class AzkariViewModel(
     private data class StoredSnapshot(
         val settings: UserSettingsDoc,
         val customAthkar: List<CustomDhikrDoc>,
+        val customTasbih: List<CustomTasbihPhraseDoc>,
         val dailyLogs: List<DailyLogDoc>,
         val reminders: List<ReminderDoc>
     )
@@ -108,12 +112,13 @@ class AzkariViewModel(
     private val storedState = combine(
         repository.observeSettings(),
         repository.observeCustomAthkar(),
+        repository.observeCustomTasbihPhrases(),
         repository.observeDailyLogs(),
         repository.observeReminders().onEach { list ->
             ReminderScheduler.syncReminders(appContext, list)
         }
-    ) { settings, customs, logs, reminders ->
-        StoredSnapshot(settings, customs, logs, reminders)
+    ) { settings, customs, customTasbih, logs, reminders ->
+        StoredSnapshot(settings, customs, customTasbih, logs, reminders)
     }
 
     val uiState: StateFlow<AzkariUiState> = combine(
@@ -140,7 +145,19 @@ class AzkariViewModel(
                 isCustom = true
             )
         }
+        val mappedCustomTasbih = stored.customTasbih.map { p ->
+            TasbihPhrase(
+                id = p.id,
+                arabic = p.arabic,
+                transliteration = "",
+                translationEn = p.note,
+                translationFr = p.note,
+                defaultTarget = p.defaultTarget,
+                isCustom = true
+            )
+        }
         val all = BuiltInAthkarCatalog.builtInAthkar + mappedCustom
+        val allPhrases = BuiltInAthkarCatalog.tasbihPhrases + mappedCustomTasbih
         val todayKey = todayDateKey()
         val todayLog = stored.dailyLogs.firstOrNull { it.dateKey == todayKey }
         val stats = computeStats(stored.dailyLogs, stored.settings, stored.customAthkar.size)
@@ -148,6 +165,7 @@ class AzkariViewModel(
             settings = stored.settings,
             allAthkar = all,
             customAthkar = stored.customAthkar,
+            allTasbihPhrases = allPhrases,
             dailyLogs = stored.dailyLogs,
             reminders = stored.reminders,
             todayCompletedIds = todayLog?.completedDhikrIds?.toSet() ?: emptySet(),
@@ -160,6 +178,10 @@ class AzkariViewModel(
 
     fun updateSearchQuery(query: String) {
         _searchQuery.value = query
+    }
+
+    fun showMessage(message: String) {
+        _snackbarMessage.value = message
     }
 
     fun clearSnackbar() {
@@ -206,6 +228,16 @@ class AzkariViewModel(
         repository.addCustomDhikr(title, arabicText, translation, targetCount)
     }
 
+    fun updateCustomDhikr(
+        docId: String,
+        title: String,
+        arabicText: String,
+        translation: String,
+        targetCount: Int
+    ) {
+        repository.updateCustomDhikr(docId, title, arabicText, translation, targetCount)
+    }
+
     fun deleteCustomDhikr(docId: String) {
         repository.deleteCustomDhikr(docId)
     }
@@ -214,15 +246,18 @@ class AzkariViewModel(
 
     fun incrementTasbih(): Boolean {
         val s = uiState.value.settings
-        val target = s.tasbihTarget.coerceAtLeast(1L)
+        val target = s.tasbihTarget
+        val isOpenMode = target <= 0L || target >= 9999L
         val rawNext = s.tasbihCurrentCount + 1L
-        val cycleCompleted = target < 9999L && rawNext >= target
+        val cycleCompleted = !isOpenMode && rawNext >= target
         val nextCycleCount = if (cycleCompleted) 0L else rawNext
+        val nextRoundCount = if (cycleCompleted) s.tasbihRoundCount + 1L else s.tasbihRoundCount
         val nextLifetime = s.tasbihTotalLifetime + 1L
 
         repository.updateSettings { cur ->
             cur.copy(
                 tasbihCurrentCount = nextCycleCount,
+                tasbihRoundCount = nextRoundCount,
                 tasbihTotalLifetime = nextLifetime
             )
         }
@@ -234,24 +269,58 @@ class AzkariViewModel(
     }
 
     fun resetTasbihCurrent() {
-        repository.updateSettings { it.copy(tasbihCurrentCount = 0L) }
-    }
-
-    fun selectTasbihPhrase(phraseId: String, defaultTarget: Int) {
         repository.updateSettings {
             it.copy(
-                tasbihPhraseId = phraseId,
-                tasbihTarget = defaultTarget.toLong(),
-                tasbihCurrentCount = 0L
+                tasbihCurrentCount = 0L,
+                tasbihRoundCount = 0L
             )
         }
     }
 
-    fun setTasbihTarget(target: Long) {
-        repository.updateSettings { it.copy(tasbihTarget = target.coerceIn(1L, 10000L)) }
+    fun selectTasbihPhrase(phraseId: String, defaultTarget: Int) {
+        repository.updateSettings { cur ->
+            val wasOpen = cur.tasbihTarget <= 0L || cur.tasbihTarget >= 9999L
+            val resolvedTarget = when {
+                defaultTarget <= 0 -> 0L
+                wasOpen -> 0L
+                else -> defaultTarget.toLong()
+            }
+            cur.copy(
+                tasbihPhraseId = phraseId,
+                tasbihTarget = resolvedTarget,
+                tasbihCurrentCount = 0L,
+                tasbihRoundCount = 0L
+            )
+        }
     }
 
-    // --- SETTINGS & BACKUP ---
+    fun addCustomTasbihPhrase(arabic: String, note: String, defaultTarget: Int) {
+        val newId = repository.addCustomTasbihPhrase(arabic, note, defaultTarget)
+        if (newId != null) {
+            selectTasbihPhrase(newId, defaultTarget)
+        }
+    }
+
+    fun deleteCustomTasbihPhrase(phraseId: String) {
+        repository.deleteCustomTasbihPhrase(phraseId)
+        if (uiState.value.settings.tasbihPhraseId == phraseId) {
+            val fallback = BuiltInAthkarCatalog.tasbihPhrases.first()
+            selectTasbihPhrase(fallback.id, fallback.defaultTarget)
+        }
+    }
+
+    fun setTasbihTarget(target: Long) {
+        val normalized = target.coerceIn(0L, 100000L)
+        repository.updateSettings { cur ->
+            val nextCount = if (normalized > 0L && cur.tasbihCurrentCount >= normalized) 0L else cur.tasbihCurrentCount
+            cur.copy(
+                tasbihTarget = normalized,
+                tasbihCurrentCount = nextCount
+            )
+        }
+    }
+
+    // --- SETTINGS & DEVICE BACKUP ---
 
     fun setLanguage(lang: AppLanguage) {
         repository.updateSettings { it.copy(languageCode = lang.code) }
@@ -259,6 +328,10 @@ class AzkariViewModel(
 
     fun setThemePreference(pref: ThemePreference) {
         repository.updateSettings { it.copy(themeMode = pref.code) }
+    }
+
+    fun setThemePalette(palette: AppThemePalette) {
+        repository.updateSettings { it.copy(themePalette = palette.code) }
     }
 
     fun setFontScale(scale: FontScalePreference) {
@@ -269,32 +342,39 @@ class AzkariViewModel(
         repository.updateSettings { it.copy(hapticEnabled = enabled) }
     }
 
-    fun showSavedConfirmation(message: String) {
-        _snackbarMessage.value = message
+    fun setSoundEnabled(enabled: Boolean) {
+        repository.updateSettings { it.copy(soundEnabled = enabled) }
     }
 
-    fun buildSettingsBackupJson(): String {
-        val state = uiState.value
-        val s = state.settings
-        return JSONObject().apply {
-            put("app", "Azkari")
-            put("exportedAt", todayDateKey())
-            put("languageCode", s.languageCode)
-            put("themeMode", s.themeMode)
-            put("fontScale", s.fontScale)
-            put("hapticEnabled", s.hapticEnabled)
-            put("favoriteIds", JSONArray(s.favoriteIds))
-            put("tasbihTarget", s.tasbihTarget)
-            put("tasbihTotalLifetime", s.tasbihTotalLifetime)
-            put("customAthkarCount", state.customAthkar.size)
-            put("remindersCount", state.reminders.size)
-        }.toString(2)
+    fun setKeepScreenOn(enabled: Boolean) {
+        repository.updateSettings { it.copy(keepScreenOn = enabled) }
+    }
+
+    fun setAutoAdvanceReader(enabled: Boolean) {
+        repository.updateSettings { it.copy(autoAdvanceReader = enabled) }
+    }
+
+    fun buildSettingsBackupJson(): String = repository.exportFullBackupJson()
+
+    fun restoreBackupJson(rawJson: String, successMsg: String, errorMsg: String) {
+        val res = repository.importFullBackupJson(rawJson)
+        res.onSuccess {
+            _snackbarMessage.value = successMsg
+        }.onFailure {
+            _snackbarMessage.value = errorMsg
+        }
     }
 
     // --- REMINDERS ---
 
-    fun addReminder(title: String, categoryId: String, hour: Int, minute: Int) {
-        repository.addReminder(title, categoryId, hour, minute)
+    fun addReminder(
+        title: String,
+        categoryId: String,
+        hour: Int,
+        minute: Int,
+        repeatDays: List<Long> = listOf(1L, 2L, 3L, 4L, 5L, 6L, 7L)
+    ) {
+        repository.addReminder(title, categoryId, hour, minute, repeatDays)
     }
 
     fun toggleReminder(reminderId: String, enabled: Boolean) {

@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -49,6 +50,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.model.DhikrCategory
 import com.example.data.model.ThemePreference
 import com.example.localization.stringsFor
+import com.example.notifications.ReminderBroadcastReceiver
 import com.example.ui.screens.DhikrReaderScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.SettingsAndRemindersScreen
@@ -69,17 +71,36 @@ private enum class MainTab(
 }
 
 class MainActivity : ComponentActivity() {
+
+    private var deepLinkCategoryId by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        deepLinkCategoryId = intent?.getStringExtra(ReminderBroadcastReceiver.EXTRA_CATEGORY_ID)
         setContent {
-            AzkariApp()
+            AzkariApp(
+                deepLinkCategoryId = deepLinkCategoryId,
+                onDeepLinkConsumed = { deepLinkCategoryId = null }
+            )
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val catId = intent.getStringExtra(ReminderBroadcastReceiver.EXTRA_CATEGORY_ID)
+        if (!catId.isNullOrBlank()) {
+            deepLinkCategoryId = catId
         }
     }
 }
 
 @Composable
-private fun AzkariApp() {
+private fun AzkariApp(
+    deepLinkCategoryId: String?,
+    onDeepLinkConsumed: () -> Unit
+) {
     val context = LocalContext.current
     val viewModel: AzkariViewModel = viewModel(factory = AzkariViewModel.Factory(context))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -96,6 +117,14 @@ private fun AzkariApp() {
     var activeCategory by rememberSaveable { mutableStateOf<DhikrCategory?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
+    LaunchedEffect(deepLinkCategoryId) {
+        if (!deepLinkCategoryId.isNullOrBlank()) {
+            selectedTab = MainTab.HOME
+            activeCategory = DhikrCategory.fromId(deepLinkCategoryId)
+            onDeepLinkConsumed()
+        }
+    }
+
     LaunchedEffect(uiState.snackbarMessage) {
         uiState.snackbarMessage?.let { msg ->
             snackbarHostState.showSnackbar(msg)
@@ -106,7 +135,10 @@ private fun AzkariApp() {
     CompositionLocalProvider(
         LocalLayoutDirection provides if (uiState.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     ) {
-        AzkariTheme(darkTheme = isDarkTheme) {
+        AzkariTheme(
+            darkTheme = isDarkTheme,
+            palette = uiState.themePalette
+        ) {
             if (activeCategory != null) {
                 DhikrReaderScreen(
                     category = activeCategory!!,
@@ -115,6 +147,9 @@ private fun AzkariApp() {
                     onBack = { activeCategory = null },
                     onTapDhikr = { viewModel.incrementDhikrCount(it) },
                     onToggleFavorite = { viewModel.toggleFavorite(it) },
+                    onUpdateCustomDhikr = { docId, title, text, translation, count ->
+                        viewModel.updateCustomDhikr(docId, title, text, translation, count)
+                    },
                     onDeleteCustomDhikr = { viewModel.deleteCustomDhikr(it) },
                     onCycleFontScale = { viewModel.setFontScale(it) },
                     onResetCategory = { viewModel.resetCategorySession(it) }
@@ -190,6 +225,7 @@ private fun AzkariApp() {
                                     strings = strings,
                                     isDarkTheme = isDarkTheme,
                                     onToggleDarkMode = { viewModel.setThemePreference(it) },
+                                    onThemePaletteChange = { viewModel.setThemePalette(it) },
                                     onSearchQueryChange = { viewModel.updateSearchQuery(it) },
                                     onCategoryClick = { activeCategory = it },
                                     onToggleFavorite = { viewModel.toggleFavorite(it) },
@@ -203,6 +239,10 @@ private fun AzkariApp() {
                                     onTapTasbih = { viewModel.incrementTasbih() },
                                     onResetCurrent = { viewModel.resetTasbihCurrent() },
                                     onSelectPhrase = { id, target -> viewModel.selectTasbihPhrase(id, target) },
+                                    onAddCustomPhrase = { arabic, note, target ->
+                                        viewModel.addCustomTasbihPhrase(arabic, note, target)
+                                    },
+                                    onDeleteCustomPhrase = { viewModel.deleteCustomTasbihPhrase(it) },
                                     onSelectTarget = { viewModel.setTasbihTarget(it) }
                                 )
                                 MainTab.STATS -> StatsAndRewardsScreen(
@@ -212,18 +252,31 @@ private fun AzkariApp() {
                                 MainTab.SETTINGS -> SettingsAndRemindersScreen(
                                     uiState = uiState,
                                     strings = strings,
+                                    isDarkTheme = isDarkTheme,
                                     onLanguageChange = { viewModel.setLanguage(it) },
                                     onThemeChange = { viewModel.setThemePreference(it) },
+                                    onThemePaletteChange = { viewModel.setThemePalette(it) },
                                     onFontScaleChange = { viewModel.setFontScale(it) },
                                     onHapticChange = { viewModel.setHapticEnabled(it) },
-                                    onAddReminder = { title, catId, hour, minute ->
-                                        viewModel.addReminder(title, catId, hour, minute)
+                                    onSoundChange = { viewModel.setSoundEnabled(it) },
+                                    onKeepScreenOnChange = { viewModel.setKeepScreenOn(it) },
+                                    onAutoAdvanceChange = { viewModel.setAutoAdvanceReader(it) },
+                                    onAddReminder = { title, catId, hour, minute, repeatDays ->
+                                        viewModel.addReminder(title, catId, hour, minute, repeatDays)
                                     },
                                     onToggleReminder = { id, enabled ->
                                         viewModel.toggleReminder(id, enabled)
                                     },
                                     onDeleteReminder = { viewModel.deleteReminder(it) },
-                                    onBuildBackupJson = { viewModel.buildSettingsBackupJson() }
+                                    onBuildBackupJson = { viewModel.buildSettingsBackupJson() },
+                                    onRestoreBackupJson = { raw ->
+                                        viewModel.restoreBackupJson(
+                                            rawJson = raw,
+                                            successMsg = strings.backupRestoredMsg,
+                                            errorMsg = strings.backupInvalidMsg
+                                        )
+                                    },
+                                    onNotifyMessage = { viewModel.showMessage(it) }
                                 )
                             }
                         }

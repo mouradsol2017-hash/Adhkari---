@@ -14,12 +14,29 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.MainActivity
 import com.example.R
+import java.util.Calendar
 
 class ReminderBroadcastReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        val repeatDays = intent.getLongArrayExtra(EXTRA_REPEAT_DAYS)
+        if (repeatDays != null && repeatDays.isNotEmpty()) {
+            val todayIso = when (Calendar.getInstance().get(Calendar.DAY_OF_WEEK)) {
+                Calendar.MONDAY -> 1L
+                Calendar.TUESDAY -> 2L
+                Calendar.WEDNESDAY -> 3L
+                Calendar.THURSDAY -> 4L
+                Calendar.FRIDAY -> 5L
+                Calendar.SATURDAY -> 6L
+                Calendar.SUNDAY -> 7L
+                else -> 1L
+            }
+            if (!repeatDays.contains(todayIso)) return
+        }
+
         val title = intent.getStringExtra(EXTRA_TITLE) ?: context.getString(R.string.app_name)
         val body = intent.getStringExtra(EXTRA_BODY) ?: "حان وقت الأذكار اليومية"
         val notificationId = intent.getIntExtra(EXTRA_ID, 1001)
+        val categoryId = intent.getStringExtra(EXTRA_CATEGORY_ID)
 
         ensureChannel(context)
 
@@ -32,7 +49,10 @@ class ReminderBroadcastReceiver : BroadcastReceiver() {
         }
 
         val launchIntent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (!categoryId.isNullOrBlank()) {
+                putExtra(EXTRA_CATEGORY_ID, categoryId)
+            }
         }
         val contentIntent = PendingIntent.getActivity(
             context,
@@ -58,6 +78,8 @@ class ReminderBroadcastReceiver : BroadcastReceiver() {
         const val EXTRA_TITLE = "extra_reminder_title"
         const val EXTRA_BODY = "extra_reminder_body"
         const val EXTRA_ID = "extra_reminder_id"
+        const val EXTRA_CATEGORY_ID = "extra_category_id"
+        const val EXTRA_REPEAT_DAYS = "extra_repeat_days"
 
         fun ensureChannel(context: Context) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
