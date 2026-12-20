@@ -26,19 +26,24 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Healing
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Mosque
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SelfImprovement
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.WbTwilight
@@ -338,6 +343,7 @@ fun HomeScreen(
             val categories = listOf(
                 DhikrCategory.MORNING,
                 DhikrCategory.EVENING,
+                DhikrCategory.PRAYER_SALAH,
                 DhikrCategory.AFTER_PRAYER,
                 DhikrCategory.SLEEP,
                 DhikrCategory.WAKING_UP,
@@ -345,7 +351,11 @@ fun HomeScreen(
                 DhikrCategory.ABLUTION,
                 DhikrCategory.HOME_TRAVEL,
                 DhikrCategory.FOOD,
+                DhikrCategory.WEATHER_NATURE,
+                DhikrCategory.SOCIAL_FAMILY,
+                DhikrCategory.SICKNESS_JANAZAH,
                 DhikrCategory.DISTRESS,
+                DhikrCategory.HAJJ_UMRAH,
                 DhikrCategory.GENERAL,
                 DhikrCategory.FAVORITES,
                 DhikrCategory.CUSTOM
@@ -688,6 +698,7 @@ private fun AddCustomDhikrDialog(
 private fun categoryIcon(category: DhikrCategory): ImageVector = when (category) {
     DhikrCategory.MORNING -> Icons.Rounded.WbSunny
     DhikrCategory.EVENING -> Icons.Rounded.NightsStay
+    DhikrCategory.PRAYER_SALAH -> Icons.Rounded.SelfImprovement
     DhikrCategory.AFTER_PRAYER -> Icons.Rounded.Mosque
     DhikrCategory.SLEEP -> Icons.Rounded.Bedtime
     DhikrCategory.WAKING_UP -> Icons.Rounded.WbTwilight
@@ -695,7 +706,11 @@ private fun categoryIcon(category: DhikrCategory): ImageVector = when (category)
     DhikrCategory.ABLUTION -> Icons.Rounded.WaterDrop
     DhikrCategory.HOME_TRAVEL -> Icons.Rounded.Home
     DhikrCategory.FOOD -> Icons.Rounded.Restaurant
+    DhikrCategory.WEATHER_NATURE -> Icons.Rounded.Cloud
+    DhikrCategory.SOCIAL_FAMILY -> Icons.Rounded.Groups
+    DhikrCategory.SICKNESS_JANAZAH -> Icons.Rounded.MedicalServices
     DhikrCategory.DISTRESS -> Icons.Rounded.Healing
+    DhikrCategory.HAJJ_UMRAH -> Icons.Rounded.Explore
     DhikrCategory.GENERAL -> Icons.Rounded.AutoAwesome
     DhikrCategory.FAVORITES -> Icons.Rounded.Favorite
     DhikrCategory.CUSTOM -> Icons.Rounded.EditNote

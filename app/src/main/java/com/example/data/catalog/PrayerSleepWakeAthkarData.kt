@@ -364,6 +364,36 @@ internal object PrayerSleepWakeAthkarData {
             virtueEn = "Recited when experiencing anxiety, insomnia, or fright at night.",
             virtueFr = "Récité en cas d'angoisse, d'insomnie ou de frayeur nocturne.",
             targetCount = 1
+        ),
+        DhikrItem(
+            id = "sleep_turn_over",
+            category = DhikrCategory.SLEEP,
+            titleAr = "الدعاء إذا تقلب ليلاً",
+            titleEn = "When Turning Over During the Night",
+            titleFr = "En se retournant pendant la nuit",
+            arabicText = "لَا إِلَٰهَ إِلَّا اللَّهُ الْوَاحِدُ الْقَهَّارُ، رَبُّ السَّمَاوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزِيزُ الْغَفَّارُ.",
+            transliteration = "La ilaha illallahul-Wahidul-Qahhar, Rabbus-samawati wal-ardi wa ma baynahumal-'Azizul-Ghaffar.",
+            translationEn = "There is no deity except Allah, the One, the Subduer, Lord of the heavens and earth and all between them, the Almighty, the Perpetual Forgiver.",
+            translationFr = "Nulle divinité sauf Allah, l'Unique, le Dominateur, Seigneur des cieux et de la terre, le Tout-Puissant, le Grand Pardonneur.",
+            virtueAr = "يُقال إذا استيقظ وتقلب في فراشه من جنب إلى جنب.",
+            virtueEn = "Recited when tossing and turning at night.",
+            virtueFr = "Récité en se retournant dans son lit la nuit.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "sleep_dream",
+            category = DhikrCategory.SLEEP,
+            titleAr = "ما يفعل من رأى الرؤيا أو الحلم",
+            titleEn = "Upon Seeing a Good or Bad Dream",
+            titleFr = "Après un bon ou mauvais rêve",
+            arabicText = "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ وَمِنْ شَرِّ مَا رَأَيْتُ (ثلاثاً).\n\nإِنْ رَأَى مَا يُحِبُّ فَلْيَحْمَدِ اللَّهَ وَلَا يُحَدِّثْ بِهَا إِلَّا مَنْ يُحِبُّ، وَإِنْ رَأَى مَا يَكْرَهُ فَلْيَنْفُثْ عَنْ يَسَارِهِ ثَلَاثًا وَلْيَتَعَوَّذْ بِاللَّهِ وَيَتَحَوَّلْ عَنْ جَنْبِهِ وَلَا يُحَدِّثْ بِهَا أَحَدًا.",
+            transliteration = "A'udhu billahi minash-shaytani wa min sharri ma ra'ayt (x3).",
+            translationEn = "For a good dream, praise Allah and share only with loved ones; for a bad dream, blow lightly left 3 times, seek refuge in Allah, switch sides, and tell no one.",
+            translationFr = "Pour un bon rêve, louer Allah ; pour un mauvais rêve, souffler 3 fois à gauche, chercher refuge auprès d'Allah, changer de côté et n'en parler à personne.",
+            virtueAr = "من آداب حصن المسلم في الرؤيا والأحلام.",
+            virtueEn = "Prophetic guidance on dreams (Bukhari & Muslim).",
+            virtueFr = "Guidance prophétique sur les rêves (Boukhari & Muslim).",
+            targetCount = 3
         )
     )
 

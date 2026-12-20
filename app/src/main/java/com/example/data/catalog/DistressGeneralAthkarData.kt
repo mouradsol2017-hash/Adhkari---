@@ -6,7 +6,7 @@ import com.example.data.model.DhikrItem
 internal object DistressGeneralAthkarData {
 
     val items: List<DhikrItem> = listOf(
-        // Distress, Healing & Comfort
+        // Distress, Trials, Enemies, Waswasah & Ruqyah (Hisn Al-Muslim Ch. 34-41, 65-67)
         DhikrItem(
             id = "distress_grief",
             category = DhikrCategory.DISTRESS,
@@ -38,6 +38,21 @@ internal object DistressGeneralAthkarData {
             targetCount = 1
         ),
         DhikrItem(
+            id = "distress_hard_task",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "دعاء من استصعب عليه أمر",
+            titleEn = "When Facing a Difficult Task",
+            titleFr = "Face à une tâche difficile",
+            arabicText = "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا.",
+            transliteration = "Allahumma la sahla illa ma ja'altahu sahla, wa Anta taj'alul-hazna idha shi'ta sahla.",
+            translationEn = "O Allah, nothing is easy except what You make easy, and You make difficulty easy whenever You will.",
+            translationFr = "Ô Allah, rien n'est facile sauf ce que Tu facilites, et Tu rends la difficulté aisée quand Tu veux.",
+            virtueAr = "دعاء تيسير الأمور الصعبة.",
+            virtueEn = "Recited when seeking ease in hard affairs.",
+            virtueFr = "Récité pour faciliter les affaires difficiles.",
+            targetCount = 1
+        ),
+        DhikrItem(
             id = "distress_debt",
             category = DhikrCategory.DISTRESS,
             titleAr = "دعاء قضاء الدين",
@@ -53,6 +68,96 @@ internal object DistressGeneralAthkarData {
             targetCount = 3
         ),
         DhikrItem(
+            id = "distress_enemy_meet",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "دعاء لقاء العدو وذي السلطان",
+            titleEn = "Facing an Adversary or Authority",
+            titleFr = "Face à un adversaire ou une autorité",
+            arabicText = "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ.",
+            transliteration = "Allahumma inna naj'aluka fi nuhurihim, wa na'udhu bika min shururihim.",
+            translationEn = "O Allah, we place You before them to restrain them, and we seek refuge in You from their evil.",
+            translationFr = "Ô Allah, nous Te plaçons face à eux pour les repousser, et cherchons refuge contre leur mal.",
+            virtueAr = "من أدعية التحصين عند خوف الظلم أو الأذى.",
+            virtueEn = "Protection when fearing oppression or hostility.",
+            virtueFr = "Protection face à la crainte d'une injustice.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "distress_fear_people",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "ما يقول من خاف قوماً",
+            titleEn = "When Fearing Harm From People",
+            titleFr = "Crainte d'un groupe ou d'une menace",
+            arabicText = "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ.\n\nحَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ.",
+            transliteration = "Allahummak-finihim bima shi't. HasbunAllahu wa ni'mal-Wakil.",
+            translationEn = "O Allah, suffice me against them however You will. Allah is sufficient for us, the best Disposer of affairs.",
+            translationFr = "Ô Allah, préserve-moi d'eux comme Tu veux. Allah nous suffit, quel excellent Protecteur.",
+            virtueAr = "قالها إبراهيم ومحمد عليهما السلام عند الشدة.",
+            virtueEn = "Seeking Allah's sufficiency against threat.",
+            virtueFr = "Remettre sa protection entière à Allah.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "distress_doubt_iman",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "دعاء من أصابه وسوسة أو شك في الإيمان",
+            titleEn = "Against Whispering & Doubts (Waswasah)",
+            titleFr = "Contre les doutes et suggestions (Waswas)",
+            arabicText = "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ، آمَنْتُ بِاللَّهِ وَرُسُلِهِ.\n\nوَيَقْرَأُ: ﴿هُوَ الْأَوَّلُ وَالْآخِرُ وَالظَّاهِرُ وَالْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ﴾.",
+            transliteration = "A'udhu billahi minash-shaytanir-rajim. Amantu billahi wa rusulih.",
+            translationEn = "Seek refuge in Allah, affirm belief in Allah and His Messengers, desist from the thought, and reflect on Surah Al-Hadid (57:3).",
+            translationFr = "Chercher refuge auprès d'Allah, affirmer sa foi en Allah et Ses messagers et cesser d'y prêter attention.",
+            virtueAr = "دواء الوساوس والخواطر الشيطانية من حصن المسلم.",
+            virtueEn = "Prophetic remedy for intrusive doubts.",
+            virtueFr = "Remède prophétique contre les doutes intrusifs.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "distress_fear_shirk",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "دعاء الخوف من الشرك",
+            titleEn = "Protection From Shirk (Known & Unknown)",
+            titleFr = "Protection contre l'association (Chirk)",
+            arabicText = "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أُشْرِكَ بِكَ وَأَنَا أَعْلَمُ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ.",
+            transliteration = "Allahumma inni a'udhu bika an ushrika bika wa ana a'lam, wa astaghfiruka lima la a'lam.",
+            translationEn = "O Allah, I seek refuge in You from associating anything with You knowingly, and seek Your forgiveness for what I do unknowingly.",
+            translationFr = "Ô Allah, je cherche refuge contre le fait de T'associer quoi que ce soit sciemment, et Te demande pardon pour ce que j'ignore.",
+            virtueAr = "يحفظ القلب من الرياء والشرك الخفي.",
+            virtueEn = "Protects sincerity and guards against ostentation.",
+            virtueFr = "Préserve la sincérité du cœur.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "distress_happy_or_disliked",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "ما يقول من أتاه أمر يسره أو يكرهه",
+            titleEn = "When Pleased or Tested by Events",
+            titleFr = "Dans la joie comme dans la contrariété",
+            arabicText = "عند ما يسره: الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ.\n\nعند ما يكرهه: الْحَمْدُ لِلَّهِ عَلَىٰ كُلِّ حَالٍ، قَدَّرَ اللَّهُ وَمَا شَاءَ فَعَلَ.",
+            transliteration = "Alhamdulillahil-ladhi bi-ni'matihi tatimmus-salihat. / QaddarAllahu wa ma sha'a fa'al.",
+            translationEn = "Praise Allah by Whose grace good things are perfected; or in hardship, praise Allah in all states — Allah decreed it and did as He willed.",
+            translationFr = "Louange à Allah par la grâce Duquel s'accomplissent les bonnes choses ; et en toute situation : Allah l'a décrété.",
+            virtueAr = "يجمع للمؤمن بين الشكر في السراء والرضا في الضراء.",
+            virtueEn = "Cultivates gratitude in joy and contentment in trials.",
+            virtueFr = "Allie gratitude dans la joie et sérénité dans l'épreuve.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "distress_sin_repent",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "ما يقول ويفعل من أذنب ذنباً",
+            titleEn = "After Committing a Sin",
+            titleFr = "Après avoir commis un péché",
+            arabicText = "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ، رَبِّ اغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.\n(يُحسن وضوءه ثم يصلي ركعتين ثم يستغفر الله).",
+            transliteration = "Astaghfirullahal-'Azim wa atubu ilayh...",
+            translationEn = "Perform ablution well, pray two units of prayer, and sincerely seek Allah's forgiveness.",
+            translationFr = "Parfaire ses ablutions, prier deux unités et demander sincèrement pardon à Allah.",
+            virtueAr = "ما من عبد يذنب ذنباً فيحسن الطهور ثم يصلي ركعتين ثم يستغفر الله إلا غفر الله له.",
+            virtueEn = "Brings Allah's forgiveness through prayer and repentance.",
+            virtueFr = "Attire le pardon d'Allah par la prière et le repentir.",
+            targetCount = 1
+        ),
+        DhikrItem(
             id = "distress_healing",
             category = DhikrCategory.DISTRESS,
             titleAr = "الرقية ودعاء شفاء المريض",
@@ -65,6 +170,21 @@ internal object DistressGeneralAthkarData {
             virtueAr = "دعاء النبي ﷺ عند عيادة المريض.",
             virtueEn = "Recited when praying for recovery.",
             virtueFr = "Récité pour la guérison d'un malade.",
+            targetCount = 3
+        ),
+        DhikrItem(
+            id = "distress_ruqyah_jibril",
+            category = DhikrCategory.DISTRESS,
+            titleAr = "رقية جبريل عليه السلام",
+            titleEn = "Ruqyah Supplication (Jibril's Dua)",
+            titleFr = "Invocation de Rouqya",
+            arabicText = "بِاسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ اللَّهُ يَشْفِيكَ، بِاسْمِ اللَّهِ أَرْقِيكَ.",
+            transliteration = "Bismillahi arqika min kulli shay'in yu'dhik...",
+            translationEn = "In Allah's Name I perform Ruqyah for you from everything that harms you and every envious eye; may Allah heal you.",
+            translationFr = "Au nom d'Allah je te protège de tout ce qui te nuit et de tout œil envieux ; qu'Allah te guérisse.",
+            virtueAr = "رقى بها جبريل عليه السلام النبي ﷺ (صحيح مسلم).",
+            virtueEn = "Authentic Ruqyah recited for healing (Sahih Muslim).",
+            virtueFr = "Rouqya authentique pour la guérison (Sahih Muslim).",
             targetCount = 3
         ),
         DhikrItem(
@@ -98,7 +218,7 @@ internal object DistressGeneralAthkarData {
             targetCount = 1
         ),
 
-        // Comprehensive General Duas
+        // Comprehensive General Duas & Virtues of Dhikr (Hisn Al-Muslim Ch. 1, 61-63, 122-132)
         DhikrItem(
             id = "general_hasana",
             category = DhikrCategory.GENERAL,
@@ -190,21 +310,6 @@ internal object DistressGeneralAthkarData {
             targetCount = 1
         ),
         DhikrItem(
-            id = "general_rain",
-            category = DhikrCategory.GENERAL,
-            titleAr = "دعاء نزول المطر",
-            titleEn = "When It Rains",
-            titleFr = "Lorsqu'il pleut",
-            arabicText = "اللَّهُمَّ صَيِّبًا نَافِعًا.",
-            transliteration = "Allahumma sayyiban nafi'a.",
-            translationEn = "Asking for beneficial, nourishing rain.",
-            translationFr = "Demander une pluie bénéfique.",
-            virtueAr = "أوقات نزول الغيث من مواطن إجابة الدعاء.",
-            virtueEn = "Rain is a blessed time for answered prayers.",
-            virtueFr = "La pluie est un moment béni pour invoquer.",
-            targetCount = 1
-        ),
-        DhikrItem(
             id = "general_istikharah",
             category = DhikrCategory.GENERAL,
             titleAr = "دعاء الاستخارة",
@@ -233,6 +338,66 @@ internal object DistressGeneralAthkarData {
             virtueEn = "Immense daily reward when recited 10 times.",
             virtueFr = "Immense récompense en la récitant 10 fois.",
             targetCount = 10
+        ),
+        DhikrItem(
+            id = "general_two_words",
+            category = DhikrCategory.GENERAL,
+            titleAr = "كلمتان خفيفتان على اللسان",
+            titleEn = "Two Beloved Words on the Scale",
+            titleFr = "Deux paroles légères sur la langue",
+            arabicText = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ.",
+            transliteration = "SubhanAllahi wa bihamdihi, SubhanAllahil-'Azim.",
+            translationEn = "Two words light on the tongue, heavy on the Scale, and beloved to the Most Merciful.",
+            translationFr = "Deux paroles légères sur la langue, lourdes dans la Balance et aimées du Tout-Miséricordieux.",
+            virtueAr = "خفيفتان على اللسان ثقيلتان في الميزان حبيبتان إلى الرحمن.",
+            virtueEn = "Closing hadith of Sahih al-Bukhari & Hisn Al-Muslim.",
+            virtueFr = "Hadith authentique de la Citadelle du Musulman.",
+            targetCount = 10
+        ),
+        DhikrItem(
+            id = "general_four_beloved",
+            category = DhikrCategory.GENERAL,
+            titleAr = "أحب الكلام إلى الله (الباقيات الصالحات)",
+            titleEn = "The Four Most Beloved Phrases",
+            titleFr = "Les quatre paroles les plus aimées d'Allah",
+            arabicText = "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ.",
+            transliteration = "SubhanAllah, wal-hamdulillah, wa la ilaha illallah, wallahu Akbar.",
+            translationEn = "Glory be to Allah, praise be to Allah, there is no deity except Allah, and Allah is the Greatest.",
+            translationFr = "Gloire à Allah, louange à Allah, nulle divinité sauf Allah, et Allah est le Plus Grand.",
+            virtueAr = "غراس الجنة وأحب الكلام إلى الله.",
+            virtueEn = "Plantings of Paradise and beloved to Allah.",
+            virtueFr = "Plantations du Paradis et paroles aimées d'Allah.",
+            targetCount = 10
+        ),
+        DhikrItem(
+            id = "general_amazement_fright",
+            category = DhikrCategory.GENERAL,
+            titleAr = "ما يقول عند التعجب أو الفزع",
+            titleEn = "Upon Amazement or Sudden Fright",
+            titleFr = "Devant l'étonnement ou la frayeur",
+            arabicText = "عند التعجب: سُبْحَانَ اللَّهِ! / اللَّهُ أَكْبَرُ!\n\nعند الفزع: لَا إِلَٰهَ إِلَّا اللَّهُ!",
+            transliteration = "SubhanAllah! Allahu Akbar! / La ilaha illallah!",
+            translationEn = "Say SubhanAllah or Allahu Akbar in wonder, and La ilaha illallah in sudden alarm.",
+            translationFr = "Dire SubhanAllah ou Allahu Akbar avec étonnement, et La ilaha illallah face à la frayeur.",
+            virtueAr = "من أذكار حصن المسلم عند المواقف المفاجئة.",
+            virtueEn = "Sunnah reaction to wonder or sudden alarm.",
+            virtueFr = "Réflexe prophétique devant l'étonnement ou la peur.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "general_parents",
+            category = DhikrCategory.GENERAL,
+            titleAr = "الدعاء للوالدين",
+            titleEn = "Supplication for Parents",
+            titleFr = "Invocation pour les parents",
+            arabicText = "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا.\n\nرَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ.",
+            transliteration = "Rabbir-hamhuma kama rabbayani saghira. Rabbanaghfir li wa li-walidayya...",
+            translationEn = "My Lord, have mercy upon them as they brought me up when I was small, and forgive me, my parents, and the believers.",
+            translationFr = "Seigneur, fais-leur miséricorde comme ils m'ont élevé tout petit, et pardonne-moi ainsi qu'à mes parents.",
+            virtueAr = "من أعظم البر بالوالدين في حياتهما وبعد مماتهما.",
+            virtueEn = "Quranic supplication honoring parents.",
+            virtueFr = "Invocation coranique pour honorer ses parents.",
+            targetCount = 3
         )
     )
 }

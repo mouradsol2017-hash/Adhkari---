@@ -67,6 +67,36 @@ internal object MosqueAblutionAthkarData {
             virtueFr = "Apporte l'intercession du Prophète.",
             targetCount = 1
         ),
+        DhikrItem(
+            id = "mosque_adhan_reply",
+            category = DhikrCategory.MOSQUE,
+            titleAr = "الذكر عند سماع الأذان",
+            titleEn = "Responding to the Adhan",
+            titleFr = "Répondre à l'appel à la prière (Adhan)",
+            arabicText = "يقول مثل ما يقول المؤذن، إلا في «حَيَّ عَلَى الصَّلَاةِ» و«حَيَّ عَلَى الْفَلَاحِ» فيقول:\nلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.\n\nثم يقول بعده: وَأَنَا أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا.",
+            transliteration = "La hawla wa la quwwata illa billah... Raditu billahi Rabban wa bi-Muhammadin Rasulan wa bil-Islami dina.",
+            translationEn = "Repeat after the Mu'adhdhin except at Hayya 'alas-Salah / Hayya 'alal-Falah where you say La hawla wa la quwwata illa billah, then affirm the Shahadah and contentment with Allah.",
+            translationFr = "Répéter après le muezzin sauf aux appels où l'on dit La hawla wa la quwwata illa billah, puis témoigner de la foi.",
+            virtueAr = "من قالها بصدق حين يسمع المؤذن غفر الله له ذنبه.",
+            virtueEn = "Forgives sins when answered sincerely (Sahih Muslim).",
+            virtueFr = "Efface les péchés lorsqu'on répond sincèrement (Sahih Muslim).",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "mosque_adhan_between",
+            category = DhikrCategory.MOSQUE,
+            titleAr = "الصلاة على النبي والدعاء بين الأذان والإقامة",
+            titleEn = "Supplicating Between Adhan & Iqamah",
+            titleFr = "Invocation entre l'Adhan et l'Iqama",
+            arabicText = "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ... ثم يدعو بما شاء من خير الدنيا والآخرة.",
+            transliteration = "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad...",
+            translationEn = "Send blessings upon the Prophet after answering the Adhan, then supplicate freely before the Iqamah.",
+            translationFr = "Prier sur le Prophète après l'Adhan, puis invoquer Allah librement avant l'Iqama.",
+            virtueAr = "الدعاء لا يُرد بين الأذان والإقامة.",
+            virtueEn = "Supplication between Adhan and Iqamah is never rejected.",
+            virtueFr = "L'invocation entre l'Adhan et l'Iqama n'est pas rejetée.",
+            targetCount = 1
+        ),
         // Ablution & Restroom
         DhikrItem(
             id = "ablution_start",

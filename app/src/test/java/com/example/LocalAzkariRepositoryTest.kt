@@ -34,10 +34,11 @@ class LocalAzkariRepositoryTest {
     }
 
     @Test
-    fun `built in athkar catalog covers all categories and rich tasbih phrases`() {
+    fun `built in athkar catalog covers all hisn al-muslim categories and unique ids`() {
         val expectedCategories = listOf(
             DhikrCategory.MORNING,
             DhikrCategory.EVENING,
+            DhikrCategory.PRAYER_SALAH,
             DhikrCategory.AFTER_PRAYER,
             DhikrCategory.SLEEP,
             DhikrCategory.WAKING_UP,
@@ -45,7 +46,11 @@ class LocalAzkariRepositoryTest {
             DhikrCategory.ABLUTION,
             DhikrCategory.HOME_TRAVEL,
             DhikrCategory.FOOD,
+            DhikrCategory.WEATHER_NATURE,
+            DhikrCategory.SOCIAL_FAMILY,
+            DhikrCategory.SICKNESS_JANAZAH,
             DhikrCategory.DISTRESS,
+            DhikrCategory.HAJJ_UMRAH,
             DhikrCategory.GENERAL
         )
         expectedCategories.forEach { cat ->
@@ -54,6 +59,9 @@ class LocalAzkariRepositoryTest {
                 BuiltInAthkarCatalog.builtInAthkar.any { it.category == cat }
             )
         }
+        val ids = BuiltInAthkarCatalog.builtInAthkar.map { it.id }
+        assertEquals("All built-in dhikr IDs must be unique", ids.size, ids.toSet().size)
+        assertTrue(BuiltInAthkarCatalog.builtInAthkar.size >= 115)
         assertTrue(BuiltInAthkarCatalog.tasbihPhrases.size >= 18)
         assertTrue(BuiltInAthkarCatalog.tasbihPhrases.any { it.defaultTarget == 0 })
     }

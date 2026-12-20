@@ -327,9 +327,9 @@ internal object MorningEveningAthkarData {
             transliteration = "Allahumma inni as'alukal-'afwa wal-'afiyata fid-dunya wal-akhirah...",
             translationEn = "O Allah, I ask You for pardon and well-being in this life and the next, in my religion, worldly affairs, family, and wealth. Protect me from every direction.",
             translationFr = "Ô Allah, je Te demande le pardon et le salut ici-bas et dans l'au-delà, dans ma religion, ma vie, ma famille et mes biens.",
-            virtueAr = "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح.",
-            virtueEn = "The Prophet (peace be upon him) never omitted this supplication morning or evening.",
-            virtueFr = "Le Prophète (paix sur lui) ne délaissait jamais cette invocation matin et soir.",
+            virtueAr = "دعاءٌ جامعٌ لخيري الدنيا والآخرة؛ يُحفَظ به العبد من جميع الجهات، ويُستجلب به العفو والستر والأمان في الدين والدنيا والأهل والمال، وقد واظب عليه النبي ﷺ كل صباح ومساء.",
+            virtueEn = "A comprehensive shield of protection from every direction, inviting Allah's pardon, safety, peace of mind, and well-being in faith, family, and livelihood.",
+            virtueFr = "Une invocation complète offrant une protection dans toutes les directions, attirant le pardon, la sérénité et la préservation dans la foi, la famille et les biens.",
             targetCount = 1
         ),
         DhikrItem(
@@ -481,6 +481,21 @@ internal object MorningEveningAthkarData {
             virtueEn = "Whoever sends blessings 10 times morning and evening attains intercession.",
             virtueFr = "Quiconque prie sur moi 10 fois matin et soir obtiendra mon intercession.",
             targetCount = 10
+        ),
+        DhikrItem(
+            id = "morning_tahlil_100",
+            category = DhikrCategory.MORNING,
+            titleAr = "لا إله إلا الله وحده لا شريك له (مائة مرة)",
+            titleEn = "Declaration of Oneness (100x)",
+            titleFr = "Attestation de l'Unicité (100x)",
+            arabicText = "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
+            transliteration = "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli shay'in Qadir.",
+            translationEn = "None has the right to be worshipped except Allah alone; to Him belongs all sovereignty and praise, and He is Omnipotent.",
+            translationFr = "Nulle divinité sauf Allah Seul, sans associé. À Lui la royauté et la louange, et Il est Omnipotent.",
+            virtueAr = "من قالها في يوم مائة مرة كانت له عدل عشر رقاب وكُتبت له مائة حسنة وحُرز من الشيطان.",
+            virtueEn = "Reciting 100 times brings immense reward and full protection all day (Bukhari & Muslim).",
+            virtueFr = "Le réciter 100 fois protège toute la journée et apporte une immense récompense (Boukhari & Muslim).",
+            targetCount = 100
         )
     )
 
@@ -630,9 +645,9 @@ internal object MorningEveningAthkarData {
             transliteration = "Allahumma inni as'alukal-'afwa wal-'afiyata fid-dunya wal-akhirah...",
             translationEn = "O Allah, I ask You for pardon and well-being in this life and the next, and protection from every direction.",
             translationFr = "Ô Allah, je Te demande le pardon et le salut ici-bas et dans l'au-delà.",
-            virtueAr = "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح.",
-            virtueEn = "Never omitted by the Prophet (peace be upon him) morning or evening.",
-            virtueFr = "Jamais délaissée par le Prophète (paix sur lui) matin et soir.",
+            virtueAr = "دعاءٌ جامعٌ لخيري الدنيا والآخرة؛ يُحفَظ به العبد من جميع الجهات، ويُستجلب به العفو والستر والأمان في الدين والدنيا والأهل والمال، وقد واظب عليه النبي ﷺ كل صباح ومساء.",
+            virtueEn = "A comprehensive shield of protection from every direction, inviting Allah's pardon, safety, peace of mind, and well-being in faith, family, and livelihood.",
+            virtueFr = "Une invocation complète offrant une protection dans toutes les directions, attirant le pardon, la sérénité et la préservation dans la foi, la famille et les biens.",
             targetCount = 1
         ),
         DhikrItem(
@@ -724,6 +739,51 @@ internal object MorningEveningAthkarData {
             virtueEn = "Recite 10 times morning and evening.",
             virtueFr = "À réciter 10 fois matin et soir.",
             targetCount = 10
+        ),
+        DhikrItem(
+            id = "evening_alam_ghayb",
+            category = DhikrCategory.EVENING,
+            titleAr = "اللهم عالم الغيب والشهادة",
+            titleEn = "Knower of the Unseen & Seen",
+            titleFr = "Connaisseur de l'invisible et du visible",
+            arabicText = "اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَىٰ نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَىٰ مُسْلِمٍ.",
+            transliteration = "Allahumma 'Alimal-ghaybi wash-shahadati Fatiras-samawati wal-ard...",
+            translationEn = "O Allah, Knower of the unseen and seen, Creator of the heavens and earth, protect me from the evil of my soul and Satan.",
+            translationFr = "Ô Allah, Connaisseur de l'invisible et du visible, protège-moi contre le mal de mon âme et de Satan.",
+            virtueAr = "قُلْها إذا أصبحت وإذا أمسيت وإذا أخذت مضجعك.",
+            virtueEn = "Recited morning, evening, and before sleep.",
+            virtueFr = "Récité matin, soir et avant de dormir.",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "evening_fitrah",
+            category = DhikrCategory.EVENING,
+            titleAr = "أمسينا على فطرة الإسلام",
+            titleEn = "Evening Upon the Natural Disposition",
+            titleFr = "Soir sur la saine nature de l'Islam",
+            arabicText = "أَمْسَيْنَا عَلَىٰ فِطْرَةِ الْإِسْلَامِ، وَعَلَىٰ كَلِمَةِ الْإِخْلَاصِ، وَعَلَىٰ دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَىٰ مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+            transliteration = "Amsayna 'ala fitratil-Islam, wa 'ala kalimatil-ikhlas...",
+            translationEn = "We have entered the evening upon the natural religion of Islam, sincerity, and the creed of Prophet Ibrahim.",
+            translationFr = "Nous voici au soir sur la saine nature de l'Islam et la parole de sincérité.",
+            virtueAr = "من أذكار المساء في حصن المسلم.",
+            virtueEn = "Authentic evening remembrance from Hisn Al-Muslim.",
+            virtueFr = "Rappel authentique du soir (Citadelle du Musulman).",
+            targetCount = 1
+        ),
+        DhikrItem(
+            id = "evening_tahlil_100",
+            category = DhikrCategory.EVENING,
+            titleAr = "لا إله إلا الله وحده لا شريك له (مائة مرة)",
+            titleEn = "Declaration of Oneness (100x)",
+            titleFr = "Attestation de l'Unicité (100x)",
+            arabicText = "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.",
+            transliteration = "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa Huwa 'ala kulli shay'in Qadir.",
+            translationEn = "None has the right to be worshipped except Allah alone; to Him belongs dominion and praise, and He is Omnipotent.",
+            translationFr = "Nulle divinité sauf Allah Seul, sans associé. À Lui la royauté et la louange.",
+            virtueAr = "حِرزٌ من الشيطان وفضل عظيم في المساء.",
+            virtueEn = "Protection and immense reward when recited evening or morning.",
+            virtueFr = "Protection et immense récompense le soir.",
+            targetCount = 100
         )
     )
 }

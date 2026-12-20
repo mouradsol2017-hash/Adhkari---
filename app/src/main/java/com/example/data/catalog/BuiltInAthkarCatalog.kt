@@ -10,10 +10,13 @@ object BuiltInAthkarCatalog {
     val builtInAthkar: List<DhikrItem> =
         MorningEveningAthkarData.morningAthkar +
             MorningEveningAthkarData.eveningAthkar +
+            PrayerSalahAthkarData.items +
             PrayerSleepWakeAthkarData.afterPrayerAthkar +
             PrayerSleepWakeAthkarData.sleepAthkar +
             PrayerSleepWakeAthkarData.wakingUpAthkar +
             MosqueAblutionAthkarData.items +
             HomeFoodAthkarData.items +
+            WeatherHajjAthkarData.items +
+            SocialSicknessAthkarData.items +
             DistressGeneralAthkarData.items
 }

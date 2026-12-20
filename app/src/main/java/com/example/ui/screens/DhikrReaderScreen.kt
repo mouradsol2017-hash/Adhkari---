@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -77,6 +78,7 @@ import com.example.data.model.DhikrCategory
 import com.example.data.model.DhikrItem
 import com.example.data.model.FontScalePreference
 import com.example.localization.AppStrings
+import com.example.ui.components.AdMobBanner
 import com.example.ui.theme.AmiriFontFamily
 import com.example.ui.theme.SuccessJade
 import com.example.ui.viewmodel.AzkariUiState
@@ -117,6 +119,9 @@ fun DhikrReaderScreen(
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
+        bottomBar = {
+            AdMobBanner(modifier = Modifier.navigationBarsPadding())
+        },
         topBar = {
             TopAppBar(
                 title = {

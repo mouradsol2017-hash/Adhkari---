@@ -57,6 +57,7 @@ enum class FontScalePreference(val code: String, val multiplier: Float) {
 enum class DhikrCategory(val id: String) {
     MORNING("morning"),
     EVENING("evening"),
+    PRAYER_SALAH("prayer_salah"),
     AFTER_PRAYER("after_prayer"),
     SLEEP("sleep"),
     WAKING_UP("waking_up"),
@@ -64,7 +65,11 @@ enum class DhikrCategory(val id: String) {
     ABLUTION("ablution"),
     HOME_TRAVEL("home_travel"),
     FOOD("food"),
+    WEATHER_NATURE("weather_nature"),
+    SOCIAL_FAMILY("social_family"),
+    SICKNESS_JANAZAH("sickness_janazah"),
     DISTRESS("distress"),
+    HAJJ_UMRAH("hajj_umrah"),
     GENERAL("general"),
     FAVORITES("favorites"),
     CUSTOM("custom");

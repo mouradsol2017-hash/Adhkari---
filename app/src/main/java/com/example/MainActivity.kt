@@ -7,9 +7,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
@@ -51,6 +54,7 @@ import com.example.data.model.DhikrCategory
 import com.example.data.model.ThemePreference
 import com.example.localization.stringsFor
 import com.example.notifications.ReminderBroadcastReceiver
+import com.example.ui.components.AdMobBanner
 import com.example.ui.screens.DhikrReaderScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.SettingsAndRemindersScreen
@@ -58,6 +62,10 @@ import com.example.ui.screens.StatsAndRewardsScreen
 import com.example.ui.screens.TasbihScreen
 import com.example.ui.theme.AzkariTheme
 import com.example.ui.viewmodel.AzkariViewModel
+import com.google.android.gms.ads.MobileAds
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 private enum class MainTab(
     val routeTag: String,
@@ -77,6 +85,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                MobileAds.initialize(this@MainActivity) {}
+            } catch (_: Throwable) {
+            }
+        }
         deepLinkCategoryId = intent?.getStringExtra(ReminderBroadcastReceiver.EXTRA_CATEGORY_ID)
         setContent {
             AzkariApp(
@@ -171,23 +185,28 @@ private fun AzkariApp(
                         contentWindowInsets = WindowInsets.safeDrawing,
                         snackbarHost = { SnackbarHost(snackbarHostState) },
                         bottomBar = {
-                            if (!useNavRail) {
-                                NavigationBar {
-                                    MainTab.entries.forEach { tab ->
-                                        val isSelected = selectedTab == tab
-                                        val label = tabLabel(tab)
-                                        NavigationBarItem(
-                                            selected = isSelected,
-                                            onClick = { selectedTab = tab },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                                                    contentDescription = label
-                                                )
-                                            },
-                                            label = { Text(label) },
-                                            modifier = Modifier.testTag(tab.routeTag)
-                                        )
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                AdMobBanner(
+                                    modifier = if (useNavRail) Modifier.navigationBarsPadding() else Modifier
+                                )
+                                if (!useNavRail) {
+                                    NavigationBar {
+                                        MainTab.entries.forEach { tab ->
+                                            val isSelected = selectedTab == tab
+                                            val label = tabLabel(tab)
+                                            NavigationBarItem(
+                                                selected = isSelected,
+                                                onClick = { selectedTab = tab },
+                                                icon = {
+                                                    Icon(
+                                                        imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
+                                                        contentDescription = label
+                                                    )
+                                                },
+                                                label = { Text(label) },
+                                                modifier = Modifier.testTag(tab.routeTag)
+                                            )
+                                        }
                                     }
                                 }
                             }
